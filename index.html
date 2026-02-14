@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impress Your Crush 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:90%;
+    max-width:500px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    animation:fadeIn 1.2s ease-in-out;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ff4d6d;
+}
+
+.result{
+    margin-top:25px;
+    font-size:18px;
+    color:#333;
+    min-height:60px;
+    animation:slideUp 0.8s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💘 Impress Your Crush</h1>
+    <input type="text" id="crushName" placeholder="Enter your crush name">
+    <button onclick="generateLine()">Generate Pick-Up Line</button>
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+
+const lines = [
+"Are you a magician, {name}? Because whenever I look at you, everyone else disappears.",
+"{name}, are you made of sunshine? Because you just brightened my entire day.",
+"Do you believe in destiny, {name}? Because meeting you feels like fate planned it.",
+"If smiles were stars, {name}, yours would light up my whole sky.",
+"{name}, I don’t need Google anymore. I already found what I was searching for.",
+"Are you WiFi, {name}? Because I’m feeling a strong connection.",
+"{name}, even my heart skips practice just to beat for you.",
+"If beauty had a definition, {name}, your name would be in bold letters.",
+"{name}, are you a dream? Because I don’t ever want to wake up.",
+"Even chocolate feels jealous of how sweet you are, {name}."
+];
+
+function generateLine(){
+    const name = document.getElementById("crushName").value || "Hey";
+    const randomLine = lines[Math.floor(Math.random() * lines.length)];
+    const finalLine = randomLine.replace("{name}", name);
+    
+    const output = document.getElementById("output");
+    output.style.opacity = 0;
+    
+    setTimeout(()=>{
+        output.innerHTML = finalLine;
+        output.style.opacity = 1;
+    },200);
+}
+
+</script>
+
+</body>
+</html>
